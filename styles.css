@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #000000;
+    color: #f0f0fa;
+    overflow-x: hidden;
+}
+
+.ghost-btn-sm {
+    background-color: rgba(240, 240, 250, 0.06);
+    border: 1px solid rgba(240, 240, 250, 0.25);
+    border-radius: 40px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #f0f0fa;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+    .ghost-btn-sm {
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+}
+
+.ghost-btn-sm:hover {
+    background-color: rgba(240, 240, 250, 0.12);
+    border-color: rgba(240, 240, 250, 0.45);
+}
+
+.mdpp-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: transparent;
+    font-size: 12px;
+    min-width: 600px;
+}
+
+@media (min-width: 640px) {
+    .mdpp-table {
+        font-size: 13px;
+        min-width: auto;
+    }
+}
+
+.mdpp-table th,
+.mdpp-table td {
+    border-bottom: 1px solid rgba(240, 240, 250, 0.12);
+    padding: 10px 6px;
+    text-align: left;
+    vertical-align: top;
+}
+
+@media (min-width: 640px) {
+    .mdpp-table th,
+    .mdpp-table td {
+        padding: 14px 10px;
+    }
+}
+
+.mdpp-table th {
+    font-weight: 600;
+    color: rgba(240, 240, 250, 0.75);
+    background-color: rgba(0, 0, 0, 0.4);
+    font-size: 11px;
+}
+
+@media (min-width: 640px) {
+    .mdpp-table th {
+        font-size: 13px;
+    }
+}
+
+.mdpp-table input {
+    background-color: rgba(240, 240, 250, 0.05);
+    border: 1px solid rgba(240, 240, 250, 0.2);
+    border-radius: 8px;
+    padding: 6px 8px;
+    width: 100%;
+    max-width: 120px;
+    color: #f0f0fa;
+    font-size: 12px;
+    transition: all 0.15s;
+}
+
+@media (min-width: 640px) {
+    .mdpp-table input {
+        padding: 8px 10px;
+        max-width: 140px;
+        font-size: 13px;
+    }
+}
+
+.mdpp-table input:focus {
+    outline: none;
+    border-color: rgba(240, 240, 250, 0.5);
+    background-color: rgba(240, 240, 250, 0.1);
+}
+
+.mdpp-table .factor-name-input {
+    font-weight: 600;
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .mdpp-table .factor-name-input {
+        min-width: 180px;
+    }
+}
+
+.mdpp-table .weight-input {
+    width: 55px;
+    text-align: center;
+    margin-top: 5px;
+    border-radius:100px;
+}
+
+@media (min-width: 640px) {
+    .mdpp-table .weight-input {
+        width: 65px;
+        margin-top: 6px;
+    }
+}
+
+.mdpp-table .score-input {
+    width: 55px;
+    text-align: center;
+}
+
+@media (min-width: 640px) {
+    .mdpp-table .score-input {
+        width: 100%;
+    }
+}
+
+.result-card {
+    background-color: rgba(240, 240, 250, 0.04);
+    border: 1px solid rgba(240, 240, 250, 0.2);
+    border-radius: 16px;
+    padding: 12px 20px;
+    text-align: center;
+    min-width: 120px;
+}
+
+@media (min-width: 640px) {
+    .result-card {
+        padding: 16px 28px;
+        min-width: 150px;
+    }
+}
+
+.result-card.highest {
+    border-color: rgba(240, 240, 250, 0.6);
+    background-color: rgba(240, 240, 250, 0.08);
+}
+
+.result-value {
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 4px;
+    line-height: 1.1;
+}
+
+@media (min-width: 640px) {
+    .result-value {
+        font-size: 42px;
+        margin-top: 6px;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+@media (min-width: 640px) {
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(240, 240, 250, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(240, 240, 250, 0.3);
+    border-radius: 10px;
+}
+
+.mdpp-table tr:hover td {
+    background-color: rgba(240, 240, 250, 0.02);
+}
+
+button {
+    background: none;
+    border: none;
+}
+
+.overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.score-input::-webkit-inner-spin-button,
+.score-input::-webkit-outer-spin-button,
+.weight-input::-webkit-inner-spin-button,
+.weight-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.score-input, .weight-input {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}

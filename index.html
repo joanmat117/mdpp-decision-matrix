@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+  <title>MDPP | Matriz de Decisión</title>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mdpp-decision-matrix.vercel.app/">
+  <meta property="og:title" content="MDPP | Matriz de Decisión de Promedio Ponderado">
+  <meta property="og:description"
+    content="Herramienta interactiva para tomar decisiones complejas. Compara opciones, asigna pesos y obtén la mejor alternativa con métricas claras.">
+  <meta property="og:image" content="https://mdpp-decision-matrix.vercel.app/screenshot.png">
+  <meta property="og:image:alt" content="Vista previa de la Matriz de Decisión MDPP">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="MDPP Decision Matrix">
+  <meta property="og:locale" content="es_ES">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://mdpp-decision-matrix.vercel.app/">
+  <meta name="twitter:title" content="MDPP | Matriz de Decisión de Promedio Ponderado">
+  <meta name="twitter:description"
+    content="Compara hasta 10 opciones con factores ponderados. Calcula automáticamente la mejor decisión.">
+  <meta name="twitter:image" content="https://mdpp-decision-matrix.vercel.app/screenshot.png">
+  <meta name="twitter:image:alt" content="Interfaz de la MDPP con tabla editable y resultados">
+
+  <!-- SEO -->
+  <meta name="description"
+    content="Herramienta interactiva para tomar decisiones complejas usando la Matriz de Decisión de Promedio Ponderado (MDPP). Compara opciones, asigna pesos y obtén la mejor alternativa.">
+  <meta name="keywords"
+    content="MDPP, matriz de decisión, promedio ponderado, tomar decisiones, comparar opciones, herramienta de decisión">
+  <meta name="author" content="Tu Nombre">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://mdpp-decision-matrix.vercel.app/">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-black text-[#f0f0fa]">
+
+  <div class="max-w-full px-3 sm:px-4 md:px-6 py-6 md:py-10">
+    <div class="text-center mb-6 md:mb-8">
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">Matriz de Decisión</h1>
+      <p class="text-[#f0f0fa]/60 text-xs sm:text-sm">Asigna pesos y puntuaciones para comparar tus opciones</p>
+      <div class="flex justify-center gap-2 sm:gap-3 mt-3 sm:mt-4">
+        <button id="helpBtn" class="ghost-btn-sm">
+          <i class="fas fa-question-circle mr-1 sm:mr-2"></i> ¿Cómo usar?
+        </button>
+      </div>
+    </div>
+
+    <div id="helpModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+      <div class="bg-black border border-[rgba(240,240,250,0.3)] rounded-2xl max-w-md w-full p-4 sm:p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg sm:text-xl font-bold">Cómo usar la MDPP</h3>
+          <button id="closeHelpBtn" class="text-[#f0f0fa]/60 hover:text-[#f0f0fa]"><i
+              class="fas fa-times text-xl"></i></button>
+        </div>
+        <div class="space-y-2 sm:space-y-3 text-xs sm:text-sm text-[#f0f0fa]/80">
+          <p><span class="font-bold text-white">1.</span> Escribe las opciones que quieres comparar (ej. Carreras,
+            Ciudades, Inversiones).</p>
+          <p><span class="font-bold text-white">2.</span> En cada fila, define un factor importante (ej. Costo, Calidad,
+            Distancia).</p>
+          <p><span class="font-bold text-white">3.</span> Asigna un <strong>peso (1-10)</strong> a cada factor según su
+            importancia.</p>
+          <p><span class="font-bold text-white">4.</span> Puntúa cada opción <strong>del 0 al 10</strong> según cómo se
+            comporta.</p>
+          <p><span class="font-bold text-white">5.</span> Haz clic en <strong>Calcular</strong> para ver la puntuación
+            total.</p>
+          <p><span class="font-bold text-white">6.</span> La opción con mayor puntuación es la más recomendada.</p>
+        </div>
+        <button id="closeHelpBtn2"
+          class="ghost-btn-sm flex items-center justify-center w-full mt-5 sm:mt-6">Entendido</button>
+      </div>
+    </div>
+
+    <div
+      class="flex flex-wrap gap-2 sm:gap-3 justify-between items-center mb-5 sm:mb-6 pb-4 border-b border-[rgba(240,240,250,0.15)]">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span class="text-xs sm:text-sm text-[#f0f0fa]/60">Opciones (2-10):</span>
+        <input type="number" id="numOptions" min="2" max="10" value="3"
+          class="w-16 bg-[rgba(240,240,250,0.05)] border border-[rgba(240,240,250,0.25)] rounded-lg px-2 py-1.5 text-center text-[#f0f0fa] text-sm">
+        <button onclick="resizeTable()" class="ghost-btn-sm text-xs sm:text-sm">Actualizar</button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="calculateMDPP()" class="ghost-btn-sm bg-[rgba(240,240,250,0.1)] text-xs sm:text-sm">
+          <i class="fas fa-calculator mr-1 sm:mr-2"></i> Calcular
+        </button>
+        <button onclick="resetTable()" class="ghost-btn-sm text-xs sm:text-sm">
+          <i class="fas fa-undo-alt mr-1 sm:mr-2"></i> Restablecer
+        </button>
+        <button onclick="loadGenericExample()" class="ghost-btn-sm text-xs sm:text-sm">
+          <i class="fas fa-chalkboard-user mr-1 sm:mr-2"></i> Ejemplo
+        </button>
+      </div>
+    </div>
+
+    <div id="tableContainer" class="overflow-x-auto overflow-y-visible"
+      style="overflow-x: auto; -webkit-overflow-scrolling: touch;"></div>
+
+    <div id="results" class="mt-8 hidden">
+      <div class="border-t border-[rgba(240,240,250,0.15)] pt-6">
+        <h3 class="text-base sm:text-lg font-bold text-center mb-4">Resultados</h3>
+        <div id="resultsContent" class="flex flex-wrap justify-center gap-3 sm:gap-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer
+    class="text-center py-4 sm:py-6 border-t border-[rgba(240,240,250,0.1)] text-[9px] sm:text-[10px] uppercase tracking-wider text-[#f0f0fa]/30">
+    Matriz de Decisión de Promedio Ponderado
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
